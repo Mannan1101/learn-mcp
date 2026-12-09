@@ -1,0 +1,13 @@
+# Tool Design Comparison: Bad vs. Good (`do_note` vs. `list_notes` / `get_note` / `create_note` / `delete_note`)
+
+This comparison contrasts the deliberately flawed [`src/bad-tool-example.ts`](src/bad-tool-example.ts) with the production tools in [`src/server.ts`](src/server.ts).
+
+| Aspect | Bad Example (`do_note`) | Good Design (`list_notes`, `get_note`, `create_note`, `delete_note`) | Why the Good Version Works Better |
+| --- | --- | --- | --- |
+| **Granularity & Naming** | One overloaded `do_note` tool with `mode` string (`"add"`, `"del"`, `"get"`). | Four focused tools named with user words (`list_notes`, `get_note`, `create_note`, `delete_note`). | Clients like Claude search tool names and descriptions; clear action names match user intent and let reads and deletes have separate schemas and permissions. |
+| **Descriptions** | Missing `description` and parameter `.describe()` text. | Each tool states what it does, what it returns, and what *not* to use it for; every field has `.describe()`. | The model never sees server source code—descriptions are its prompt for choosing the right tool and arguments. |
+| **Input Schemas** | Loose `z.string()` for `mode`, `id`, and `text`; everything optional. | Zod 4 constraints: `z.enum` for `category`, regex for `id`, `min`/`max` lengths, bounded `limit` (1–50). | Invalid arguments fail early with clear validation errors instead of corrupting data or guessing values like `"add"` vs `"create"`. |
+| **Annotations** | None (host must assume worst case for all operations). | `readOnlyHint: true` on `list_notes`/`get_note`; `destructiveHint: true` on `delete_note`. | Hosts can auto-approve safe reads while prompting the user for confirmation before permanent deletion. |
+| **Return Shape** | Bare `"ok"` or raw string with no `structuredContent`. | Human-readable summary + typed `structuredContent` matching `outputSchema`, with `untrustedDataNotice` on `get_note`. | The model gets IDs and summaries for follow-up calls, future UI widgets get reliable JSON, and note content is framed as data rather than instructions. |
+| **Error Handling** | Returns `"ERR_404"` as normal text (`isError` unset). | Returns `isError: true` explaining the note ID was missing and suggesting `list_notes`. | The model recognizes a failure and recovers by listing notes instead of telling the user the server is broken. |
+| **State Storage** | Module-level `Map` in Worker memory. | Cloudflare Workers KV (`env.NOTES`) with pagination and metadata previews. | Cloudflare runs multiple Worker copies across regions; KV keeps notes shared across all isolates and requests. |

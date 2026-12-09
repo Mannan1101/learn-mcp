@@ -1,0 +1,3 @@
+# Step 02 does not require authentication or external API keys yet.
+# Workers KV (NOTES) is bound via wrangler.jsonc.
+# Never commit .dev.vars.
