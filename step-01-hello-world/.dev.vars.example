@@ -1,0 +1,3 @@
+# Step 01 does not require authentication or external API keys yet.
+# Future steps will list local-only environment variables here.
+# Copy this file to .dev.vars if you add local variables; never commit .dev.vars.
