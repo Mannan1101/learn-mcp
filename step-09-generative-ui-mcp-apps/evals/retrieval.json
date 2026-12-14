@@ -1,0 +1,119 @@
+{
+  "policyThreshold": 0.42,
+  "productThreshold": 0.32,
+  "policyQuestions": [
+    {
+      "id": "std-q1",
+      "profile": "standard",
+      "query": "Can I give a 15% discount to a new customer?",
+      "expectedDocument": "discounts",
+      "expectedLine": 1,
+      "abstain": false
+    },
+    {
+      "id": "std-q2",
+      "profile": "standard",
+      "query": "Are bulk wholesale orders eligible for volume pricing breaks?",
+      "expectedDocument": "discounts",
+      "expectedLine": 2,
+      "abstain": false
+    },
+    {
+      "id": "std-q3",
+      "profile": "standard",
+      "query": "What is our returns rule for opened oil or tea packages?",
+      "expectedDocument": "returns",
+      "expectedLine": 2,
+      "abstain": false
+    },
+    {
+      "id": "std-q4",
+      "profile": "standard",
+      "query": "A box arrived smashed in delivery, what does the buyer need to send us?",
+      "expectedDocument": "returns",
+      "expectedLine": 3,
+      "abstain": false
+    },
+    {
+      "id": "std-q5",
+      "profile": "standard",
+      "query": "How many credit days do standard distributor accounts get and what happens when overdue?",
+      "expectedDocument": "credit-terms",
+      "expectedLine": 1,
+      "abstain": false
+    },
+    {
+      "id": "std-abstain",
+      "profile": "standard",
+      "query": "Can sales reps expense international airline lounge passes on travel receipts?",
+      "expectedDocument": null,
+      "expectedLine": null,
+      "abstain": true
+    },
+    {
+      "id": "ent-q1",
+      "profile": "enterprise",
+      "query": "What is the maximum introductory markdown allowed for first-time enterprise buyers?",
+      "expectedDocument": "discounts",
+      "expectedLine": 1,
+      "abstain": false
+    },
+    {
+      "id": "ent-q2",
+      "profile": "enterprise",
+      "query": "Do enterprise promo coupons stack with quarterly contract rebates?",
+      "expectedDocument": "discounts",
+      "expectedLine": 3,
+      "abstain": false
+    },
+    {
+      "id": "ent-q3",
+      "profile": "enterprise",
+      "query": "Can a clinic return an unused vaccine thermal carrier after it leaves the warehouse?",
+      "expectedDocument": "returns",
+      "expectedLine": 1,
+      "abstain": false
+    },
+    {
+      "id": "ent-q4",
+      "profile": "enterprise",
+      "query": "Is there a restocking fee when returning dry pantry cartons after two weeks?",
+      "expectedDocument": "returns",
+      "expectedLine": 3,
+      "abstain": false
+    },
+    {
+      "id": "ent-q5",
+      "profile": "enterprise",
+      "query": "When do enterprise accounts unlock Net 45 billing terms?",
+      "expectedDocument": "credit-terms",
+      "expectedLine": 1,
+      "abstain": false
+    },
+    {
+      "id": "ent-abstain",
+      "profile": "enterprise",
+      "query": "What is the office guest Wi-Fi password on the third floor?",
+      "expectedDocument": null,
+      "expectedLine": null,
+      "abstain": true
+    }
+  ],
+  "productQueries": [
+    {
+      "id": "prod-cold",
+      "query": "something for keeping vaccines cold",
+      "expectedSku": "SKU-COLD20"
+    },
+    {
+      "id": "prod-sku-tea",
+      "query": "SKU-TEA1",
+      "expectedSku": "SKU-TEA1"
+    },
+    {
+      "id": "prod-sku-rice",
+      "query": "Do we stock SKU-RICE5?",
+      "expectedSku": "SKU-RICE5"
+    }
+  ]
+}
