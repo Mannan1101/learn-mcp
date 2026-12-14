@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars for local development.
+# Never commit .dev.vars, Neon URLs, passwords, or secrets to git.
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
+MIGRATION_DATABASE_URL=postgresql://neondb_owner:password@ep-example.region.aws.neon.tech/learn_mcp_step_07_shared?sslmode=require
+ENTERPRISE_MIGRATION_DATABASE_URL=postgresql://neondb_owner:password@ep-example.region.aws.neon.tech/learn_mcp_step_07_enterprise?sslmode=require
+CONNECTOR_PASSWORD=replace-with-a-random-connector-password
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_app:replace-with-connector-password@ep-example.region.aws.neon.tech/learn_mcp_step_07_shared?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_ENTERPRISE_HYPERDRIVE=postgresql://stockroom_app:replace-with-connector-password@ep-example.region.aws.neon.tech/learn_mcp_step_07_enterprise?sslmode=require
