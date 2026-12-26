@@ -1,0 +1,100 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-15",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-21",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-15.abdul-mannan110.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-15-auth",
+      "database_id": "a76343d8-daa4-428e-9de9-aa29bbc7bcc1",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV",
+      "id": "474abd1dfee44ccfad9268ad7bdd3a13"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_IMPORTS_QUEUE",
+        "queue": "learn-mcp-step-15-order-imports"
+      },
+      {
+        "binding": "DOMAIN_EVENTS_QUEUE",
+        "queue": "learn-mcp-step-15-domain-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-15-order-imports",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-15-order-imports-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-15-order-imports-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      },
+      {
+        "queue": "learn-mcp-step-15-domain-events",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-15-domain-events-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-15-domain-events-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "learn-mcp-step-15-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "e6c2a46096494c44a99b068b96518215"
+    },
+    {
+      "binding": "ENTERPRISE_HYPERDRIVE",
+      "id": "37a21b187e3b4e0ab832b344bd7f2501"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
